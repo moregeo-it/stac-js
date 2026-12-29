@@ -54,7 +54,6 @@ if (obj?.isSTAC()) {
   obj.getTemporalExtent();
   obj.getThumbnails();
   obj.getItemLinks();
-  obj.getDefaultGeoFile();
   // ...
 }
 ```
