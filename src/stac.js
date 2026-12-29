@@ -158,6 +158,7 @@ class STAC extends STACHypermedia {
    * @param {boolean} optimizedOnly Return only optimized files (COG/WOZ)
    * @returns {Asset} Default asset to visualize or `null` if no suitable asset is found.
    * @see {rankGeoFiles}
+   * @deprecated Use `getDefaultGeoFile(stac, ...)` from `ol-stac/util.js` instead.
    */
   getDefaultGeoFile(type, httpOnly = true, optimizedOnly = false) {
     let scores = this.rankGeoFiles(type, httpOnly, optimizedOnly);
@@ -209,6 +210,7 @@ class STAC extends STACHypermedia {
    * @param {Object.<string, number>} roleScores Roles (and keys) considered for the scoring. They key is the role name, the value is the score. Higher is better. Defaults to the roles and scores detailed above. An empty object disables role-based scoring.
    * @param {STAC~rankGeoFiles} additionalCriteria A function to customize the score by adding/subtracting.
    * @returns {Array.<AssetScore>} GeoTiff/GeoZarr/COPC assets sorted by score in descending order.
+   * @deprecated Use `getDefaultGeoFile(stac, ...)` from `ol-stac/util.js` instead.
    */
   rankGeoFiles(type, httpOnly = true, optimizedOnly = false, roleScores = null, additionalCriteria = null) {
     const mediaTypes = {
